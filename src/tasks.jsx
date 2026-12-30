@@ -1,7 +1,7 @@
 import './tasks.css';
 import { useEffect, useState } from 'react';
 
-function Tasks(){
+function Tasks({onMoveClick, viewMode}){
     const [catLabel, setCatLabel] = useState('');
     const [buttons, setButtons] = useState([]);
     const [activeCategory, setActiveCategory] = useState(null);
@@ -9,6 +9,7 @@ function Tasks(){
     const [header, setHeader] = useState("Tasks");
     const [activeTasks, setActiveTasks] = useState([])
     const [taskLabel, setTaskLabel] = useState('')
+    const [moveText, setMoveText] = useState('FULL')
     
 
     function handleInputChange(event){
@@ -31,8 +32,9 @@ function Tasks(){
     }
 
     function handleOpenCategory(name){
-        setHeader("Tasks > "+name)
+        setHeader("Tasks > " + name)
         setActiveCategory(name)
+        setMoveText("BACK")
     }
 
     function addTask(){
@@ -50,13 +52,35 @@ function Tasks(){
         }
     }
 
+    function removeTask(name){
+        setTotalTasks((prev) => prev.filter((task) => task !== name));
+    }
+
+    function handleMoveClick(){
+        if (moveText === 'FULL'){
+            setMoveText('CLOSE');
+            onMoveClick("Tasks")
+        }
+        else if (moveText === 'CLOSE'){
+            setMoveText('FULL');
+            onMoveClick("Panel")
+        }
+        else{
+            setMoveText((viewMode === 'Tasks') ? 'CLOSE' : 'FULL');
+            setActiveCategory(null)
+            setHeader('Tasks')
+        }
+    }
+
     useEffect(() => {
         updateActiveTasks(activeCategory)
     }, [activeCategory, totalTasks])
 
+
     return(
         <div className='Card'>
             <h1 className='Header'>{header}</h1>
+            <button className='Move-Button' onClick={handleMoveClick}>{moveText}</button>
             <hr className='Header-Line'/>
             {activeCategory === null ? 
                 (
@@ -105,6 +129,8 @@ function Tasks(){
                                 <button 
                                     key={index} 
                                     className="Category-Button"
+                                    onClick={() => {removeTask(taskLabel)}}
+                                    name={taskLabel}
                                 >
                                     {taskLabel.slice(activeCategory.length + 2)}
                                 </button>

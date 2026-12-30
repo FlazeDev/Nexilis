@@ -5,13 +5,14 @@ import 'react-circular-progressbar/dist/styles.css';
 
 
 
-function Timer() {
+function Timer({onMoveClick, viewMode}) {
   const [status, setStatus] = useState('idle');
   const [time, setTime] = useState(0);
   const [duration, setDuration] = useState({
     focus: 25,
     break: 5
   })
+  const [moveText, setMoveText] = useState((viewMode === 'Timer')? 'CLOSE':'FULL')
 
   function handleFocusClick() {
     setStatus(status === 'idle' ? 'focus' : 'idle');
@@ -34,6 +35,17 @@ function Timer() {
           break: Number(value)
         }))
       }
+    }
+  }
+
+  function handleMoveClick(){
+    if (moveText==='FULL'){
+      setMoveText('CLOSE')
+      onMoveClick("Timer")
+    }
+    else{
+      setMoveText('FULL')
+      onMoveClick('Panel')
     }
   }
 
@@ -62,6 +74,13 @@ function Timer() {
   return (
     <div className="Card">
       <h1 className='Header'>Timer</h1>
+      <button 
+        className='Move-Button' 
+        onClick={() => {
+          handleMoveClick();
+        }}
+      >
+        {moveText}</button>
       <hr className='Header-Line'/>
       <div className='scale-125 justify-center items-center flex-col flex gap-4'>
         <div style = {{width: 200, height: 200}}>

@@ -40,3 +40,8 @@
 
   @apply gap-4 border-2 border-brand-main rounded relative;
 }
+
+.Move-Button{
+  @apply absolute right-4 top-1 bg-brand-accent h-18 w-18 rounded hover:bg-brand-accent-hover text-brand-main;
+}
+

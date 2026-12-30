@@ -17,5 +17,5 @@
 }
 
 .Category-Button{
-    @apply bg-brand-accent w-full h-15 shrink-0 text-brand-main hover:bg-brand-accent-hover;
+    @apply bg-brand-accent w-full h-15 shrink-0 text-brand-main hover:bg-brand-accent-hover text-2xl;
 }

@@ -11,5 +11,5 @@
 
 .Timer-Input{
   @apply border-2 border-brand-accent text-brand-main justify-center items-center 
-  focus:border-brand-accent-hover focus:outline-none focus-visible:outline-none hover:border-brand-accent-hover;
+  focus:border-brand-accent-hover focus:outline-none focus-visible:outline-none hover:border-brand-accent-hover p-1;
 }
