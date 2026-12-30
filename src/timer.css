@@ -1,18 +1,5 @@
 @reference "./main.css";
 
-.Timer {
-  flex: 1 1 0;
-  min-width: 0;
-  height: 100vh;
-
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-
-  @apply gap-4 border-2 border-brand-main rounded relative;
-}
-
 .Timer-Container{
   @apply grid grid-cols-2 grid-rows-2 gap-4 justify-center items-center;
 }
@@ -23,9 +10,6 @@
 }
 
 .Timer-Input{
-  @apply border-2 border-brand-accent text-brand-main justify-center items-center focus:border-brand-accent-hover focus:outline-none focus-visible:outline-none;
-}
-
-.Timer-Header{
-  @apply absolute top-4 text-4xl font-bold text-brand-light;
+  @apply border-2 border-brand-accent text-brand-main justify-center items-center 
+  focus:border-brand-accent-hover focus:outline-none focus-visible:outline-none;
 }

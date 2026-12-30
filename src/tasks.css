@@ -1,0 +1,21 @@
+@reference "./main.css";
+
+.Tasks{
+    @apply grid grid-cols-8 grid-rows-12 gap-1 h-180 w-xl;
+}
+
+.Category-Container{
+    @apply flex flex-col items-center justify-start col-span-8 row-span-11 p-2 gap-2 h-full max-h-full 
+    overflow-y-auto [direction:rtl];
+}
+.Category-Input{
+    @apply col-span-7 p-1 text-brand-main focus:border-brand-accent-hover border-2 border-brand-accent;
+}
+
+.Add-Button{
+    @apply bg-brand-accent text-brand-main;
+}
+
+.Category-Button{
+    @apply bg-brand-accent w-full h-15 shrink-0 text-brand-main;
+}

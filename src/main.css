@@ -13,8 +13,30 @@
     padding: 0;
     box-sizing: border-box;
 }
+
 #root{
     min-height: 100vh;
     width: 100vw;
     @apply flex items-center justify-center bg-brand-dark gap-1;
+}
+
+.Header{
+  @apply absolute top-4 text-4xl font-bold text-brand-light;
+}
+
+.Header-Line{
+  @apply w-full border-t-2 border-brand-main absolute top-20;
+}
+
+.Card {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  @apply gap-4 border-2 border-brand-main rounded relative;
 }
