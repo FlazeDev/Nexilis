@@ -21,17 +21,19 @@ function Timer() {
   function handleInputChange(event){
     const name = event.target.name;
     const value = event.target.value;
+    if (/^\d+$/.test(value)){
     if (name === 'Focus') {
-      setDuration((prev) => ({
-        focus: Number(value),
-        break: prev.break
-      }))
-    }
-    else{
-      setDuration((prev) => ({
-        focus: prev.focus,
-        break: Number(value)
-      }))
+        setDuration((prev) => ({
+          focus: Number(value),
+          break: prev.break
+        }))
+      }
+      else{
+        setDuration((prev) => ({
+          focus: prev.focus,
+          break: Number(value)
+        }))
+      }
     }
   }
 

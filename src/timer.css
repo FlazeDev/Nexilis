@@ -6,10 +6,10 @@
 
 .Timer-Button{
   width: 50%;
-  @apply col-span-2 bg-brand-accent text-brand-main p-1 justify-self-center;
+  @apply col-span-2 bg-brand-accent text-brand-main p-1 justify-self-center hover:bg-brand-accent-hover;
 }
 
 .Timer-Input{
   @apply border-2 border-brand-accent text-brand-main justify-center items-center 
-  focus:border-brand-accent-hover focus:outline-none focus-visible:outline-none;
+  focus:border-brand-accent-hover focus:outline-none focus-visible:outline-none hover:border-brand-accent-hover;
 }

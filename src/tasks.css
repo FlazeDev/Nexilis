@@ -9,13 +9,13 @@
     overflow-y-auto [direction:rtl];
 }
 .Category-Input{
-    @apply col-span-7 p-1 text-brand-main focus:border-brand-accent-hover border-2 border-brand-accent;
+    @apply col-span-7 p-1 text-brand-main focus:border-brand-accent-hover border-2 border-brand-accent hover:border-brand-accent-hover;
 }
 
 .Add-Button{
-    @apply bg-brand-accent text-brand-main;
+    @apply bg-brand-accent text-brand-main hover:bg-brand-accent-hover;
 }
 
 .Category-Button{
-    @apply bg-brand-accent w-full h-15 shrink-0 text-brand-main;
+    @apply bg-brand-accent w-full h-15 shrink-0 text-brand-main hover:bg-brand-accent-hover;
 }
