@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-main: #21d4b5;
-  --color-brand-accent: #d48121;
-  --color-brand-accent-hover: #f49e3b;
-  --color-brand-light: #90d4c8;
-  --color-brand-dark: #0d5145;
+  --color-brand-main: #f6ebd5;
+  --color-brand-accent: #f36904;
+  --color-brand-accent-hover: #fbb728;
+  --color-brand-light: #2b9eca;
+  --color-brand-dark: #1770ac;
 }
 
 *{
@@ -21,7 +21,7 @@
 }
 
 .Header{
-  @apply absolute top-4 text-4xl font-bold text-brand-light;
+  @apply absolute top-4 text-4xl font-bold text-brand-main;
 }
 
 .Header-Line{

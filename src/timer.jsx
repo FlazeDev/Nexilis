@@ -74,12 +74,7 @@ function Timer({onMoveClick, viewMode}) {
   return (
     <div className="Card">
       <h1 className='Header'>Timer</h1>
-      <button 
-        className='Move-Button' 
-        onClick={() => {
-          handleMoveClick();
-        }}
-      >
+      <button className='Move-Button' onClick={handleMoveClick}>
         {moveText}</button>
       <hr className='Header-Line'/>
       <div className='scale-125 justify-center items-center flex-col flex gap-4'>
@@ -89,9 +84,9 @@ function Timer({onMoveClick, viewMode}) {
             maxValue={status === 'focus' ? duration.focus * 60 : duration.break * 60}
             text={formattedTime}
             styles={buildStyles({
-              textColor : '#db9d20',
-              trailColor : '#21d4b5',
-              pathColor : '#db9d20'
+              textColor : '#f36904',
+              trailColor : '#f6ebd5',
+              pathColor : '#f36904'
             })}
           />
         </div>

@@ -1,0 +1,9 @@
+@reference "./main.css";
+
+.Consistency{
+    @apply grid grid-cols-[repeat(12,36px)] grid-rows-[repeat(8,36px)] gap-4 absolute top-30;
+}
+
+.Consistency-Button{
+    @apply w-[36px] h-[36px] rounded border-2 border-brand-main;
+}

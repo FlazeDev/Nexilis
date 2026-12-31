@@ -1,7 +1,7 @@
 import './tasks.css';
 import { useEffect, useState } from 'react';
 
-function Tasks({onMoveClick, viewMode}){
+function Tasks({onMoveClick, viewMode, onTaskDone}){
     const [catLabel, setCatLabel] = useState('');
     const [buttons, setButtons] = useState([]);
     const [activeCategory, setActiveCategory] = useState(null);
@@ -53,7 +53,9 @@ function Tasks({onMoveClick, viewMode}){
     }
 
     function removeTask(name){
+        const today = new Date().toLocaleDateString("en-CA");
         setTotalTasks((prev) => prev.filter((task) => task !== name));
+        onTaskDone(today)
     }
 
     function handleMoveClick(){
@@ -122,6 +124,13 @@ function Tasks({onMoveClick, viewMode}){
                             value={taskLabel}
                             name='Task'
                             onChange={handleInputChange}
+                            onKeyDown={
+                                (event) => {
+                                    if (event.key === "Enter"){
+                                        addTask()
+                                    }
+                                }
+                            }
                         />
                         <button className='Add-Button' onClick={addTask}>ADD</button>
                          <div className='Category-Container'>
